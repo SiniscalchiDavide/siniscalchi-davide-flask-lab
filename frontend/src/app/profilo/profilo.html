@@ -1,0 +1,27 @@
+<h1 class="mb-3">Profilo</h1>
+@if (errore(); as msg) {
+    <div class="alert alert-danger">{{ msg }}</div>
+}
+@if (profilo(); as p) {
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="card-title h4">{{ p.nome }}</h2>
+            <p class="card-text">{{ p.ruolo }}</p>
+            <ul class="mb-0">
+                @for (l of p.linguaggi; track l) {
+                    <li>{{ l }}</li>
+                }
+            </ul>
+        </div>
+    </div>
+} @else {
+    <p class="text-body-secondary">In attesa dei dati dal server...</p>
+}
+<button class="btn btn-outline-primary mb-4" (click)="carica()">Ricarica</button>
+<div class="input-group mb-3">
+    <input class="form-control" #nome placeholder="Il tuo nome">
+    <button class="btn btn-primary" (click)="saluta(nome.value)">Saluta</button>
+</div>
+@if (saluto()) {
+    <p class="fs-5">{{ saluto() }}</p>
+}
