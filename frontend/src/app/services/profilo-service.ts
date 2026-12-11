@@ -18,4 +18,7 @@ export class ProfiloService {
     getSaluto(nome: string): Observable<{ messaggio: string }> {
         return this.http.get<{ messaggio: string }>(`${this.apiUrl}/saluto/${encodeURIComponent(nome)}`);
     }
+    getOra(): Observable<{ ora: string }> {
+        return this.http.get<{ ora: string }>(`${this.apiUrl}/ora`);
+    }
 }

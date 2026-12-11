@@ -1,3 +1,4 @@
+from datetime import datetime
 from pathlib import Path
 import pandas as pd
 from flask import Flask, jsonify
@@ -22,6 +23,11 @@ def saluto(nome):
 def dati():
     df = pd.read_csv(FILE_CSV)
     return jsonify(df.to_dict(orient="records"))
+
+@app.get("/api/ora")
+def ora():
+    return jsonify({"ora": datetime.now().isoformat(timespec="seconds")})
+
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

@@ -25,3 +25,12 @@
 @if (saluto()) {
     <p class="fs-5">{{ saluto() }}</p>
 }
+<hr class="my-4">
+
+<button class="btn btn-outline-secondary mb-3" (click)="controllaOra()">
+  Che ore sono sul server?
+</button>
+
+@if (ora()) {
+  <p class="fs-5">Ora del server: <strong>{{ ora() }}</strong></p>
+}
